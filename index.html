@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rota Mogiana — Concessionária Rota Mogiana SPE S.A.</title>
+<meta name="description" content="Concessão de 520 km de rodovias no interior de São Paulo, ligando a Região de Campinas à divisa com Minas Gerais. Pedágio Free Flow, obras de duplicação e atendimento ao usuário 24 horas.">
+<link rel="icon" type="image/png" href="assets/mark-color.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-950:#050E2B;
+    --navy-900:#0A1A4D;
+    --navy-800:#13296B;
+    --navy-700:#1E3B8C;
+    --cyan:#00D9F2;
+    --cyan-soft:#CFF6FC;
+    --paper:#F5F7FB;
+    --paper-2:#EAEFF6;
+    --ink:#16213E;
+    --ink-soft:#5C6680;
+    --signal:#FFC72C;
+    --line:#DCE3EE;
+    --shadow: 0 20px 50px -25px rgba(10,26,77,.35);
+    --container: 1180px;
+    --radius: 18px;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    font-family:'Manrope', sans-serif;
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  img{ max-width:100%; display:block; }
+
+  a{ color:inherit; text-decoration:none; }
+
+  .container{
+    width:100%;
+    max-width:var(--container);
+    margin:0 auto;
+    padding:0 28px;
+  }
+
+  /* ---------- Typography ---------- */
+  h1,h2,h3,h4{
+    font-family:'Big Shoulders Display', sans-serif;
+    font-weight:800;
+    line-height:1.05;
+    letter-spacing:.01em;
+    color:var(--navy-950);
+  }
+
+  h2{ font-size:clamp(2.1rem, 4.4vw, 3.4rem); }
+  h3{ font-size:clamp(1.3rem, 2.4vw, 1.7rem); font-weight:700; }
+
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:.6rem;
+    font-family:'Manrope', sans-serif;
+    font-weight:800;
+    font-size:.78rem;
+    letter-spacing:.32em;
+    text-transform:uppercase;
+    color:var(--navy-700);
+    margin-bottom:1.1rem;
+  }
+
+  .eyebrow::before{
+    content:"";
+    width:28px; height:3px;
+    background:var(--cyan);
+    display:block;
+    border-radius:2px;
+  }
+
+  .eyebrow--light{ color:var(--cyan); }
+
+  .lead{
+    font-size:1.08rem;
+    color:var(--ink-soft);
+    max-width:46ch;
+  }
+
+  .section-head{
+    max-width:680px;
+    margin-bottom:3rem;
+  }
+
+  .section-head h2{ margin-bottom:1rem; }
+
+  /* ---------- Layout ---------- */
+  .section{ padding:5.5rem 0; }
+  .section--tight{ padding:4rem 0; }
+  .section--navy{ background:var(--navy-950); color:#EAF2FB; }
+  .section--navy h2, .section--navy h3{ color:#fff; }
+  .section--navy .lead{ color:#A9B8DA; }
+  .section--soft{ background:var(--paper-2); }
+
+  .grid{ display:grid; gap:1.6rem; }
+  .grid-2{ grid-template-columns: repeat(2, 1fr); }
+  .grid-3{ grid-template-columns: repeat(3, 1fr); }
+  .grid-4{ grid-template-columns: repeat(4, 1fr); }
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:.6rem;
+    font-weight:700;
+    font-size:.95rem;
+    padding:.85rem 1.7rem;
+    border-radius:999px;
+    border:2px solid transparent;
+    transition:transform .18s ease, background .18s ease, color .18s ease, border-color .18s ease;
+    cursor:pointer;
+    white-space:nowrap;
+  }
+  .btn:hover{ transform:translateY(-2px); }
+  .btn:focus-visible{ outline:3px solid var(--cyan); outline-offset:2px; }
+
+  .btn--primary{ background:var(--cyan); color:var(--navy-950); }
+  .btn--primary:hover{ background:#3CE6FF; }
+
+  .btn--ghost{ border-color:rgba(255,255,255,.35); color:#fff; }
+  .btn--ghost:hover{ border-color:var(--cyan); color:var(--cyan); }
+
+  .btn--dark{ border-color:var(--navy-900); color:var(--navy-900); }
+  .btn--dark:hover{ background:var(--navy-900); color:#fff; }
+
+  .btn--sm{ padding:.6rem 1.3rem; font-size:.85rem; }
+
+  /* ---------- Route shield (signature device) ---------- */
+  .shield{
+    --size: 4.6rem;
+    width:var(--size);
+    height:calc(var(--size) * 1.2);
+    flex-shrink:0;
+    background:linear-gradient(150deg, var(--navy-700), var(--navy-950));
+    border:2px solid var(--cyan);
+    clip-path:polygon(18% 0%, 82% 0%, 100% 20%, 100% 100%, 0% 100%, 0% 20%);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    color:#fff;
+    box-shadow: var(--shadow);
+  }
+  .shield__code{
+    font-size:.6rem;
+    font-weight:800;
+    letter-spacing:.3em;
+    opacity:.75;
+    margin-bottom:.15rem;
+  }
+  .shield__num{
+    font-family:'Big Shoulders Display', sans-serif;
+    font-weight:900;
+    font-size:1.7rem;
+    line-height:1;
+  }
+  .shield--sm{ --size:3.2rem; }
+  .shield--sm .shield__num{ font-size:1.15rem; }
+  .shield--sm .shield__code{ font-size:.5rem; letter-spacing:.22em; }
+
+  /* ---------- Header ---------- */
+  .topbar{
+    background:var(--navy-950);
+    color:#C9D4EE;
+    font-size:.82rem;
+  }
+  .topbar .container{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding-top:.55rem;
+    padding-bottom:.55rem;
+    gap:1rem;
+    flex-wrap:wrap;
+  }
+  .topbar__emergency{
+    display:flex;
+    align-items:center;
+    gap:.5rem;
+    font-weight:700;
+    color:#fff;
+  }
+  .topbar__emergency b{ color:var(--cyan); letter-spacing:.04em; }
+  .topbar__links{ display:flex; gap:1.4rem; }
+  .topbar__links a{ opacity:.85; transition:opacity .15s; }
+  .topbar__links a:hover{ opacity:1; color:var(--cyan); }
+
+  header.site-header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(255,255,255,.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:.85rem 0;
+    gap:1.5rem;
+  }
+  .nav__logo img{ height:42px; }
+  .nav__links{
+    display:flex;
+    align-items:center;
+    gap:1.9rem;
+    font-weight:700;
+    font-size:.92rem;
+  }
+  .nav__links a{
+    color:var(--ink);
+    position:relative;
+    padding:.3rem 0;
+    transition:color .15s;
+  }
+  .nav__links a:hover{ color:var(--navy-700); }
+  .nav__links a::after{
+    content:"";
+    position:absolute; left:0; bottom:-2px;
+    width:0; height:2px; background:var(--cyan);
+    transition:width .2s ease;
+  }
+  .nav__links a:hover::after{ width:100%; }
+
+  .nav__cta{ display:flex; align-items:center; gap:.8rem; }
+
+  .nav__toggle{
+    display:none;
+    flex-direction:column;
+    gap:5px;
+    background:none; border:none; cursor:pointer; padding:.4rem;
+  }
+  .nav__toggle span{ width:24px; height:2px; background:var(--navy-950); border-radius:2px; }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    background:radial-gradient(120% 120% at 80% -10%, #173a99 0%, var(--navy-950) 55%);
+    color:#fff;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(255,255,255,.045) 0 1px, transparent 1px 64px),
+      repeating-linear-gradient(90deg, rgba(255,255,255,.045) 0 1px, transparent 1px 64px);
+    mask-image: linear-gradient(180deg, rgba(0,0,0,.6), transparent 70%);
+    pointer-events:none;
+  }
+  .hero .container{
+    position:relative;
+    display:grid;
+    grid-template-columns: 1.05fr .95fr;
+    gap:2rem;
+    align-items:center;
+    padding-top:4.5rem;
+    padding-bottom:3.5rem;
+  }
+  .hero h1{
+    font-size:clamp(2.6rem, 5.6vw, 4.4rem);
+    margin-bottom:1.2rem;
+    color:#fff;
+  }
+  .hero h1 .accent{ color:var(--cyan); }
+  .hero .lead{ color:#BCC8E6; max-width:42ch; margin-bottom:2.2rem; }
+  .hero__cta{ display:flex; gap:1rem; flex-wrap:wrap; margin-bottom:3.2rem; }
+
+  .hero__stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:1.4rem;
+    border-top:1px solid rgba(255,255,255,.15);
+    padding-top:2rem;
+  }
+  .stat__num{
+    font-family:'Big Shoulders Display', sans-serif;
+    font-weight:900;
+    font-size:clamp(1.7rem, 3vw, 2.5rem);
+    color:var(--cyan);
+    line-height:1;
+  }
+  .stat__label{
+    font-size:.78rem;
+    color:#A9B8DA;
+    margin-top:.4rem;
+    letter-spacing:.02em;
+  }
+
+  /* Hero route graphic */
+  .hero__map{
+    position:relative;
+    height:560px;
+  }
+  .hero__map svg{ width:100%; height:100%; }
+  .route-line{
+    fill:none;
+    stroke:rgba(255,255,255,.16);
+    stroke-width:34;
+    stroke-linecap:round;
+  }
+  .route-dash{
+    fill:none;
+    stroke:var(--cyan);
+    stroke-width:3;
+    stroke-linecap:round;
+    stroke-dasharray:14 16;
+    opacity:.85;
+  }
+  .route-marker{
+    position:absolute;
+    transform:translate(-50%,-50%);
+  }
+  .route-marker .shield{ box-shadow:0 18px 40px -16px rgba(0,0,0,.6); }
+  .route-pin{
+    position:absolute;
+    transform:translate(-50%,-50%);
+    display:flex; align-items:center; gap:.5rem;
+    background:rgba(5,14,43,.7);
+    border:1px solid rgba(255,255,255,.18);
+    border-radius:999px;
+    padding:.35rem .8rem .35rem .5rem;
+    font-size:.78rem;
+    font-weight:700;
+    backdrop-filter:blur(6px);
+  }
+  .route-pin__dot{
+    width:9px; height:9px; border-radius:50%;
+    background:var(--cyan);
+    box-shadow:0 0 0 4px rgba(0,217,242,.18);
+  }
+
+  /* ---------- About / stat cards ---------- */
+  .about{ display:grid; grid-template-columns: 1.1fr .9fr; gap:3.2rem; align-items:start; }
+  .about__text p + p{ margin-top:1.1rem; }
+  .about__text{ color:var(--ink-soft); }
+  .about__facts{ display:grid; grid-template-columns:repeat(2,1fr); gap:1.1rem; }
+  .fact-card{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:1.5rem 1.4rem;
+    box-shadow:var(--shadow);
+  }
+  .fact-card .stat__num{ color:var(--navy-900); font-size:clamp(1.6rem,2.6vw,2.2rem); }
+  .fact-card .stat__label{ color:var(--ink-soft); }
+
+  /* ---------- Highways grid ---------- */
+  .highways{ position:relative; }
+  .highway-card{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:1.6rem;
+    display:flex;
+    gap:1.2rem;
+    align-items:flex-start;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .highway-card:hover{ transform:translateY(-4px); box-shadow:var(--shadow); }
+  .highway-card h4{
+    font-family:'Manrope', sans-serif;
+    font-weight:800;
+    font-size:1rem;
+    margin-bottom:.35rem;
+    color:var(--navy-950);
+  }
+  .highway-card p{ font-size:.92rem; color:var(--ink-soft); }
+
+  /* ---------- Tolling (Free Flow) ---------- */
+  .tolling{ display:grid; grid-template-columns:1.05fr .95fr; gap:3rem; align-items:center; }
+  .tolling__list{ margin-top:1.8rem; display:grid; gap:1rem; }
+  .tolling__item{
+    display:flex; gap:1rem; align-items:flex-start;
+    padding:1rem 1.1rem;
+    background:rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:14px;
+  }
+  .tolling__item .icon{ color:var(--cyan); flex-shrink:0; margin-top:.15rem; }
+  .tolling__item strong{ color:#fff; display:block; margin-bottom:.2rem; font-size:.95rem; }
+  .tolling__item span{ color:#A9B8DA; font-size:.88rem; }
+
+  .gantry{ position:relative; }
+
+  /* ---------- Works / investment stats ---------- */
+  .works-grid{ grid-template-columns:repeat(4,1fr); }
+  .work-card{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:1.7rem 1.4rem;
+    text-align:left;
+  }
+  .work-card .icon{ color:var(--navy-700); margin-bottom:1rem; }
+  .work-card .stat__num{ color:var(--navy-950); font-size:clamp(1.7rem,3vw,2.3rem); }
+  .work-card .stat__label{ color:var(--ink-soft); font-weight:600; }
+
+  /* ---------- SAU ---------- */
+  .sau-grid{ grid-template-columns:repeat(4,1fr); margin-bottom:2.6rem; }
+  .sau-card{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:1.6rem 1.4rem;
+  }
+  .sau-card .icon{ color:var(--navy-700); margin-bottom:.9rem; }
+  .sau-card h4{ font-family:'Manrope',sans-serif; font-weight:800; font-size:.98rem; margin-bottom:.4rem; }
+  .sau-card p{ font-size:.88rem; color:var(--ink-soft); }
+
+  .sau-banner{
+    background:var(--navy-950);
+    color:#fff;
+    border-radius:var(--radius);
+    padding:2.2rem 2.4rem;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:2rem;
+    flex-wrap:wrap;
+  }
+  .sau-banner h3{ color:#fff; margin-bottom:.4rem; }
+  .sau-banner p{ color:#A9B8DA; font-size:.92rem; max-width:46ch; }
+  .sau-banner__phone{
+    display:flex; align-items:center; gap:.9rem;
+    font-family:'Big Shoulders Display', sans-serif;
+    font-weight:900;
+    font-size:clamp(1.8rem,3.4vw,2.6rem);
+    color:var(--cyan);
+    white-space:nowrap;
+  }
+  .sau-banner__note{ font-size:.74rem; color:#7E8FB8; margin-top:.3rem; font-weight:500; font-family:'Manrope',sans-serif; }
+
+  /* ---------- News ---------- */
+  .news-grid{ grid-template-columns:repeat(3,1fr); }
+  .news-card{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    overflow:hidden;
+    display:flex; flex-direction:column;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .news-card:hover{ transform:translateY(-4px); box-shadow:var(--shadow); }
+  .news-card__media{
+    height:150px;
+    background:linear-gradient(135deg, var(--navy-800), var(--navy-950));
+    position:relative;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .news-card__media .icon{ color:var(--cyan); width:42px; height:42px; }
+  .news-card__body{ padding:1.4rem; display:flex; flex-direction:column; gap:.6rem; flex:1; }
+  .news-card__date{
+    font-size:.74rem; font-weight:800; letter-spacing:.18em; text-transform:uppercase;
+    color:var(--navy-700);
+  }
+  .news-card h4{ font-family:'Manrope',sans-serif; font-weight:800; font-size:1.02rem; color:var(--navy-950); }
+  .news-card p{ font-size:.9rem; color:var(--ink-soft); flex:1; }
+  .news-card__link{ font-size:.85rem; font-weight:800; color:var(--navy-700); display:inline-flex; align-items:center; gap:.4rem; }
+
+  /* ---------- Suppliers / careers ---------- */
+  .suppliers{ grid-template-columns:1fr 1fr; }
+  .supplier-card{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:2.2rem;
+    display:flex; flex-direction:column; gap:1rem;
+  }
+  .supplier-card .icon{ color:var(--navy-700); }
+  .supplier-card p{ color:var(--ink-soft); font-size:.95rem; }
+  .supplier-card .btn{ margin-top:.6rem; align-self:flex-start; }
+
+  /* ---------- Footer ---------- */
+  footer{ background:var(--navy-950); color:#A9B8DA; padding-top:4.5rem; }
+  .footer-grid{
+    display:grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    gap:2.5rem;
+    padding-bottom:3rem;
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .footer-grid img{ height:40px; margin-bottom:1.1rem; }
+  .footer-grid p{ font-size:.88rem; max-width:32ch; }
+  .footer-col h5{
+    color:#fff; font-size:.8rem; letter-spacing:.2em; text-transform:uppercase;
+    font-weight:800; margin-bottom:1.1rem;
+  }
+  .footer-col ul{ list-style:none; display:grid; gap:.65rem; font-size:.9rem; }
+  .footer-col a:hover{ color:var(--cyan); }
+  .footer-social{ display:flex; gap:.7rem; margin-top:1.3rem; }
+  .footer-social a{
+    width:38px; height:38px; border-radius:50%;
+    border:1px solid rgba(255,255,255,.18);
+    display:flex; align-items:center; justify-content:center;
+    transition:border-color .15s, color .15s;
+  }
+  .footer-social a:hover{ border-color:var(--cyan); color:var(--cyan); }
+  .footer-bottom{
+    padding:1.6rem 0 2.4rem;
+    display:flex; justify-content:space-between; align-items:center;
+    font-size:.8rem; color:#7E8FB8; flex-wrap:wrap; gap:1rem;
+  }
+
+  /* ---------- Reveal animation ---------- */
+  .reveal{ opacity:0; transform:translateY(22px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.is-visible{ opacity:1; transform:translateY(0); }
+
+  @media (prefers-reduced-motion: reduce){
+    .reveal{ opacity:1; transform:none; transition:none; }
+    html{ scroll-behavior:auto; }
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 1080px){
+    .hero .container{ grid-template-columns:1fr; }
+    .hero__map{ height:380px; order:-1; }
+    .works-grid, .sau-grid{ grid-template-columns:repeat(2,1fr); }
+    .news-grid{ grid-template-columns:repeat(2,1fr); }
+    .about{ grid-template-columns:1fr; }
+    .tolling{ grid-template-columns:1fr; }
+    .gantry{ order:-1; }
+    .footer-grid{ grid-template-columns:1fr 1fr; }
+  }
+
+  @media (max-width: 880px){
+    .nav__links, .nav__cta .nav-cta-desktop{ display:none; }
+    .nav__toggle{ display:flex; }
+    .topbar__links{ display:none; }
+    .hero__stats{ grid-template-columns:repeat(2,1fr); }
+    .grid-2, .highways .grid, .suppliers{ grid-template-columns:1fr; }
+    .about__facts{ grid-template-columns:1fr 1fr; }
+    .footer-grid{ grid-template-columns:1fr 1fr; }
+
+    .nav{ position:relative; }
+    .nav__links.is-open{
+      display:flex;
+      position:absolute; top:100%; left:0; right:0;
+      background:#fff;
+      flex-direction:column;
+      align-items:flex-start;
+      padding:1.2rem 28px 1.6rem;
+      gap:1rem;
+      border-bottom:1px solid var(--line);
+      box-shadow:var(--shadow);
+    }
+  }
+
+  @media (max-width: 640px){
+    .section{ padding:3.5rem 0; }
+    .works-grid, .sau-grid, .news-grid{ grid-template-columns:1fr; }
+    .about__facts{ grid-template-columns:1fr 1fr; }
+    .hero__stats{ grid-template-columns:1fr 1fr; }
+    .footer-grid{ grid-template-columns:1fr; }
+    .sau-banner{ flex-direction:column; align-items:flex-start; }
+    .footer-bottom{ flex-direction:column; align-items:flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ TOP BAR ============ -->
+<div class="topbar">
+  <div class="container">
+    <div class="topbar__emergency">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.68 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.32 1.85.55 2.81.68A2 2 0 0 1 22 16.92z"/></svg>
+      Emergência 24h <b>0800 941 0340</b>
+    </div>
+    <div class="topbar__links">
+      <a href="#atendimento">Canal do Usuário</a>
+      <a href="#fornecedores">Fornecedores</a>
+      <a href="#fornecedores">Trabalhe Conosco</a>
+      <a href="#">Ouvidoria</a>
+    </div>
+  </div>
+</div>
+
+<!-- ============ HEADER / NAV ============ -->
+<header class="site-header">
+  <nav class="nav container">
+    <a href="#" class="nav__logo"><img src="assets/logo-color.png" alt="Rota Mogiana"></a>
+    <div class="nav__links" id="navLinks">
+      <a href="#concessao">A Concessão</a>
+      <a href="#rodovias">Rodovias</a>
+      <a href="#pedagio">Pedágio</a>
+      <a href="#obras">Obras</a>
+      <a href="#atendimento">Atendimento</a>
+      <a href="#noticias">Notícias</a>
+      <a href="#fornecedores">Fornecedores</a>
+    </div>
+    <div class="nav__cta">
+      <a href="#atendimento" class="btn btn--dark btn--sm nav-cta-desktop">Canal do Usuário</a>
+      <button class="nav__toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="container">
+    <div class="hero__content">
+      <span class="eyebrow eyebrow--light">Programa de Concessões Rodoviárias do Estado de SP · Fiscalização ARTESP</span>
+      <h1>520 km ligando o <span class="accent">coração do interior</span> paulista</h1>
+      <p class="lead">A Rota Mogiana moderniza, opera e amplia a malha rodoviária entre a Região de Campinas e a divisa com Minas Gerais — corredor estratégico para o agronegócio, a indústria e o turismo do interior de São Paulo.</p>
+      <div class="hero__cta">
+        <a href="#rodovias" class="btn btn--primary">Conheça as rodovias</a>
+        <a href="#pedagio" class="btn btn--ghost">Como funciona o pedágio</a>
+      </div>
+      <div class="hero__stats">
+        <div class="stat">
+          <div class="stat__num">520<small style="font-size:.5em;">km</small></div>
+          <div class="stat__label">de malha rodoviária</div>
+        </div>
+        <div class="stat">
+          <div class="stat__num">30</div>
+          <div class="stat__label">anos de concessão</div>
+        </div>
+        <div class="stat">
+          <div class="stat__num">R$9,4<small style="font-size:.5em;">bi</small></div>
+          <div class="stat__label">em investimentos previstos</div>
+        </div>
+        <div class="stat">
+          <div class="stat__num">+20</div>
+          <div class="stat__label">municípios atendidos</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero__map" aria-hidden="true">
+      <svg viewBox="0 0 520 640" preserveAspectRatio="xMidYMid meet">
+        <path class="route-line" d="M 60 600 C 150 520, 70 430, 180 380 C 300 325, 230 220, 360 165 C 430 135, 440 80, 470 30"/>
+        <path class="route-dash" d="M 60 600 C 150 520, 70 430, 180 380 C 300 325, 230 220, 360 165 C 430 135, 440 80, 470 30"/>
+      </svg>
+      <div class="route-marker" style="left:11%; top:93%;"><div class="shield shield--sm"><span class="shield__code">SP</span><span class="shield__num">340</span></div></div>
+      <div class="route-marker" style="left:35%; top:60%;"><div class="shield shield--sm"><span class="shield__code">SP</span><span class="shield__num">344</span></div></div>
+      <div class="route-marker" style="left:69%; top:26%;"><div class="shield shield--sm"><span class="shield__code">SP</span><span class="shield__num">350</span></div></div>
+      <div class="route-marker" style="left:90%; top:5%;"><div class="shield shield--sm"><span class="shield__code">SP</span><span class="shield__num">107</span></div></div>
+      <div class="route-pin" style="left:25%; top:78%;"><span class="route-pin__dot"></span>Campinas</div>
+      <div class="route-pin" style="left:55%; top:42%;"><span class="route-pin__dot"></span>São João da Boa Vista</div>
+      <div class="route-pin" style="left:80%; top:14%;"><span class="route-pin__dot"></span>Mococa</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ A CONCESSÃO ============ -->
+<section class="section" id="concessao">
+  <div class="container">
+    <div class="about reveal">
+      <div class="about__text">
+        <span class="eyebrow">A concessão</span>
+        <h2>Uma nova fase para as rodovias da Alta Mogiana</h2>
+        <p>A Concessionária Rota Mogiana SPE S.A. é responsável pela operação, manutenção, monitoramento e ampliação de um dos mais importantes corredores rodoviários do interior paulista, unificando trechos que antes estavam sob gestão do DER-SP e da concessionária Renovias.</p>
+        <p>Ao longo de 30 anos, conduzimos um amplo programa de obras — duplicações, faixas adicionais, vias marginais, passarelas e contornos viários — sob fiscalização da Agência de Transporte do Estado de São Paulo (ARTESP) e integrada ao Programa de Parcerias de Investimentos do Estado de São Paulo (PPI-SP).</p>
+        <p>A região conectada por nossas rodovias é berço de cafés especiais, polos industriais e destinos turísticos e de águas termais — um corredor que liga a Região Metropolitana de Campinas ao sul de Minas Gerais, passando pelo coração da Alta Mogiana.</p>
+      </div>
+      <div class="about__facts">
+        <div class="fact-card">
+          <div class="stat__num">R$1,08<small style="font-size:.55em;">bi</small></div>
+          <div class="stat__label">de outorga fixa ao Estado de SP</div>
+        </div>
+        <div class="fact-card">
+          <div class="stat__num">217<small style="font-size:.55em;">km</small></div>
+          <div class="stat__label">de duplicações previstas</div>
+        </div>
+        <div class="fact-card">
+          <div class="stat__num">138<small style="font-size:.55em;">km</small></div>
+          <div class="stat__label">de novas faixas adicionais</div>
+        </div>
+        <div class="fact-card">
+          <div class="stat__num">Free Flow</div>
+          <div class="stat__label">pedágio 100% eletrônico, sem cancelas</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RODOVIAS ============ -->
+<section class="section section--soft highways" id="rodovias">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Nossa malha</span>
+      <h2>As rodovias sob nossa concessão</h2>
+      <p class="lead">São 520 km de extensão atravessando a Região Metropolitana de Campinas, o Circuito das Águas Paulista e a Alta Mogiana, até a divisa com Minas Gerais.</p>
+    </div>
+
+    <div class="grid grid-3 reveal">
+      <div class="highway-card">
+        <div class="shield shield--sm"><span class="shield__code">SP</span><span class="shield__num">340</span></div>
+        <div>
+          <h4>Campinas · Jaguariúna · Mogi Mirim · Mogi Guaçu</h4>
+          <p>Eixo estrutural da malha, liga a Região Metropolitana de Campinas à Alta Mogiana e à divisa com Minas Gerais, com nova faixa adicional entre Campinas e Mogi Guaçu.</p>
+        </div>
+      </div>
+      <div class="highway-card">
+        <div class="shield shield--sm"><span class="shield__code">SP</span><span class="shield__num">344</span></div>
+        <div>
+          <h4>Aguaí · Espírito Santo do Pinhal · São João da Boa Vista · Vargem Grande do Sul</h4>
+          <p>Conecta o Circuito das Águas Paulista, integrando estâncias turísticas e hidrominerais à rede regional.</p>
+        </div>
+      </div>
+      <div class="highway-card">
+        <div class="shield shield--sm"><span class="shield__code">SP</span><span class="shield__num">350</span></div>
+        <div>
+          <h4>São José do Rio Pardo · Mococa · Cajuru</h4>
+          <p>Trecho com duplicação prevista entre Casa Branca e São José do Rio Pardo, no coração da produção de cafés especiais da Alta Mogiana.</p>
+        </div>
+      </div>
+      <div class="highway-card">
+        <div class="shield shield--sm"><span class="shield__code">SP</span><span class="shield__num">215</span></div>
+        <div>
+          <h4>Casa Branca · Santa Cruz da Esperança</h4>
+          <p>Liga a região de Casa Branca aos municípios vizinhos, complementando o acesso à malha principal.</p>
+        </div>
+      </div>
+      <div class="highway-card">
+        <div class="shield shield--sm"><span class="shield__code">SP</span><span class="shield__num">107</span></div>
+        <div>
+          <h4>Santo Antônio de Posse · Artur Nogueira</h4>
+          <p>Recebe cerca de 30 km de duplicação, ampliando a capacidade e a segurança de um dos acessos à Região Metropolitana de Campinas.</p>
+        </div>
+      </div>
+      <div class="highway-card">
+        <div class="shield shield--sm"><span class="shield__code">SP</span><span class="shield__num">135</span></div>
+        <div>
+          <h4>Piracicaba · Americana · Santa Bárbara d'Oeste</h4>
+          <p>Liga importantes polos industriais do interior paulista à malha regional da Rota Mogiana.</p>
+        </div>
+      </div>
+      <div class="highway-card">
+        <div class="shield shield--sm"><span class="shield__code">SP</span><span class="shield__num">333</span></div>
+        <div>
+          <h4>Mococa · Cajuru</h4>
+          <p>Trecho complementar que reforça a ligação entre a Alta Mogiana e a região de Ribeirão Preto, junto com a SP-338.</p>
+        </div>
+      </div>
+      <div class="highway-card">
+        <div class="shield shield--sm"><span class="shield__code">SP</span><span class="shield__num">304</span></div>
+        <div>
+          <h4>Cravinhos · Serrana</h4>
+          <p>Trecho complementar da malha regional, ampliando a conectividade no entorno de Ribeirão Preto.</p>
+        </div>
+      </div>
+      <div class="highway-card">
+        <div class="shield shield--sm"><span class="shield__code">SP</span><span class="shield__num">342</span></div>
+        <div>
+          <h4>Águas da Prata</h4>
+          <p>Receberá um novo contorno viário, retirando o tráfego pesado do centro urbano e resolvendo uma demanda histórica da cidade, além de duplicação até a divisa com Minas Gerais.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PEDÁGIO / FREE FLOW ============ -->
+<section class="section section--navy" id="pedagio">
+  <div class="container">
+    <div class="tolling">
+      <div class="reveal">
+        <span class="eyebrow eyebrow--light">Pedágio eletrônico</span>
+        <h2>Sistema Free Flow: você não para mais no pedágio</h2>
+        <p class="lead">As tradicionais cabines de pedágio são substituídas por pórticos eletrônicos instalados sobre a via, que identificam o veículo por tag ou placa — sem cancelas, sem filas.</p>
+
+        <div class="tolling__list">
+          <div class="tolling__item">
+            <svg class="icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg>
+            <div><strong>Pórticos, não cancelas</strong><span>Sensores e câmeras sobre a pista fazem a leitura do veículo em movimento, na velocidade da via.</span></div>
+          </div>
+          <div class="tolling__item">
+            <svg class="icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+            <div><strong>Cobrança proporcional ao uso</strong><span>A tarifa é calculada pela distância efetivamente percorrida — quem roda menos, paga menos.</span></div>
+          </div>
+          <div class="tolling__item">
+            <svg class="icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+            <div><strong>Tarifas mais baixas</strong><span>A concessão já inicia com redução das tarifas-base, seguindo a política estadual de padronização do valor por km.</span></div>
+          </div>
+          <div class="tolling__item">
+            <svg class="icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v16"/></svg>
+            <div><strong>Cadastro Siga Fácil</strong><span>Tag, placa ou meios de pagamento podem ser cadastrados no Canal do Usuário para garantir a cobrança automática.</span></div>
+          </div>
+        </div>
+
+        <div class="hero__cta" style="margin-top:2rem;">
+          <a href="#atendimento" class="btn btn--primary">Fazer meu cadastro Siga Fácil</a>
+        </div>
+      </div>
+
+      <div class="gantry reveal" aria-hidden="true">
+        <svg viewBox="0 0 480 380" width="100%" height="100%">
+          <!-- road -->
+          <path d="M0 300 L480 300 L480 340 L0 340 Z" fill="#0F2257"/>
+          <path d="M0 318 H480" stroke="#00D9F2" stroke-width="3" stroke-dasharray="22 18" opacity=".7"/>
+          <!-- gantry posts -->
+          <rect x="40" y="60" width="14" height="250" fill="#1E3B8C"/>
+          <rect x="420" y="60" width="14" height="250" fill="#1E3B8C"/>
+          <!-- gantry beam -->
+          <rect x="30" y="50" width="414" height="22" rx="4" fill="#13296B"/>
+          <!-- sensors -->
+          <circle cx="120" cy="84" r="8" fill="#00D9F2"/>
+          <circle cx="240" cy="84" r="8" fill="#00D9F2"/>
+          <circle cx="360" cy="84" r="8" fill="#00D9F2"/>
+          <!-- sensor beams -->
+          <path d="M120 92 V300" stroke="#00D9F2" stroke-width="2" stroke-dasharray="4 8" opacity=".55"/>
+          <path d="M240 92 V300" stroke="#00D9F2" stroke-width="2" stroke-dasharray="4 8" opacity=".55"/>
+          <path d="M360 92 V300" stroke="#00D9F2" stroke-width="2" stroke-dasharray="4 8" opacity=".55"/>
+          <!-- car -->
+          <g transform="translate(150,250)">
+            <rect x="0" y="20" width="120" height="34" rx="10" fill="#00D9F2"/>
+            <rect x="22" y="0" width="76" height="28" rx="10" fill="#CFF6FC"/>
+            <circle cx="28" cy="58" r="12" fill="#050E2B"/>
+            <circle cx="96" cy="58" r="12" fill="#050E2B"/>
+          </g>
+          <text x="240" y="40" text-anchor="middle" fill="#A9B8DA" font-family="Manrope, sans-serif" font-size="13" letter-spacing="3" font-weight="700">PORTICO SIGA FACIL</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OBRAS ============ -->
+<section class="section" id="obras">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Plano de investimentos</span>
+      <h2>Obras que transformam a região</h2>
+      <p class="lead">O contrato prevê R$ 9,4 bilhões em investimentos ao longo de 30 anos, priorizando, nos primeiros anos, os corredores de maior tráfego e relevância logística.</p>
+    </div>
+
+    <div class="grid works-grid reveal">
+      <div class="work-card">
+        <svg class="icon" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M10 19V5M4 5h6M4 19h6M16 6l4 6-4 6M20 12h-8"/></svg>
+        <div class="stat__num">217 km</div>
+        <div class="stat__label">de duplicação de rodovias</div>
+      </div>
+      <div class="work-card">
+        <svg class="icon" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        <div class="stat__num">138 km</div>
+        <div class="stat__label">de novas faixas adicionais</div>
+      </div>
+      <div class="work-card">
+        <svg class="icon" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10M2 18h20M8 18v2M16 18v2"/></svg>
+        <div class="stat__num">86 km</div>
+        <div class="stat__label">de novas vias marginais</div>
+      </div>
+      <div class="work-card">
+        <svg class="icon" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M5 20V10l7-6 7 6v10M9 20v-6h6v6"/></svg>
+        <div class="stat__num">58</div>
+        <div class="stat__label">novas passarelas para pedestres</div>
+      </div>
+      <div class="work-card">
+        <svg class="icon" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="12" r="3"/><path d="M6 9v6M9 6h6a3 3 0 0 1 3 3M9 18h6a3 3 0 0 0 3-3"/></svg>
+        <div class="stat__num">129+</div>
+        <div class="stat__label">dispositivos de acesso e interseções</div>
+      </div>
+      <div class="work-card">
+        <svg class="icon" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4M3 17v2h18v-2M7 13V9a5 5 0 0 1 10 0v4"/></svg>
+        <div class="stat__num">135+</div>
+        <div class="stat__label">pontos de ônibus adequados</div>
+      </div>
+      <div class="work-card">
+        <svg class="icon" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h5a4 4 0 0 0 0-8H6M21 12h-5a4 4 0 0 0 0 8h2"/><path d="M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg>
+        <div class="stat__num">1</div>
+        <div class="stat__label">novo contorno viário em Águas da Prata</div>
+      </div>
+      <div class="work-card">
+        <svg class="icon" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4.5 8-11a8 8 0 1 0-16 0c0 6.5 8 11 8 11z"/><circle cx="12" cy="11" r="3"/></svg>
+        <div class="stat__num">100%</div>
+        <div class="stat__label">do trecho com pedágio Free Flow</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ATENDIMENTO / SAU ============ -->
+<section class="section section--soft" id="atendimento">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">SAU · Atendimento ao usuário</span>
+      <h2>Assistência 24 horas em toda a rodovia</h2>
+      <p class="lead">Equipes de campo permanecem em operação contínua, prestando socorro mecânico, médico e apoio em situações adversas em qualquer ponto da nossa malha.</p>
+    </div>
+
+    <div class="grid sau-grid reveal">
+      <div class="sau-card">
+        <svg class="icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h1l2-6h9l3 3h3v3h-2M9 17h6M5 17a2 2 0 1 0 4 0M15 17a2 2 0 1 0 4 0M6 11V7a2 2 0 0 1 2-2h3v6"/></svg>
+        <h4>Guincho gratuito</h4>
+        <p>Remoção de veículos leves e pesados em caso de pane ou acidente, sem custo para o usuário.</p>
+      </div>
+      <div class="sau-card">
+        <svg class="icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM12 8v8M8 12h8"/></svg>
+        <h4>Resgate e ambulância</h4>
+        <p>Ambulâncias equipadas e equipes treinadas para primeiros socorros em todo o trecho concedido.</p>
+      </div>
+      <div class="sau-card">
+        <svg class="icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4.5 8-11V5l-8-3-8 3v6c0 6.5 8 11 8 11z"/></svg>
+        <h4>Patrulhamento e inspeção</h4>
+        <p>Viaturas circulam continuamente para inspecionar a via, sinalizar ocorrências e dar apoio aos usuários.</p>
+      </div>
+      <div class="sau-card">
+        <svg class="icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.6 1.5A4 4 0 0 0 6.5 19h11z"/><path d="M8 22l1-2M12 22l1-2M16 22l1-2"/></svg>
+        <h4>Apoio em condições adversas</h4>
+        <p>Sinalização e orientação reforçadas em trechos com chuva intensa, neblina ou baixa visibilidade.</p>
+      </div>
+    </div>
+
+    <div class="sau-banner reveal">
+      <div>
+        <h3>Precisa de ajuda na pista?</h3>
+        <p>Ligue gratuitamente, a qualquer hora, de qualquer ponto das nossas rodovias. Sua localização aproximada nos ajuda a chegar mais rápido.</p>
+      </div>
+      <div>
+        <div class="sau-banner__phone">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.68 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.32 1.85.55 2.81.68A2 2 0 0 1 22 16.92z"/></svg>
+          0800 941 0340
+        </div>
+        <div class="sau-banner__note">Ligação gratuita · disponível 24 horas, todos os dias</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NOTÍCIAS ============ -->
+<section class="section" id="noticias">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Notícias</span>
+      <h2>Acompanhe as novidades da Rota Mogiana</h2>
+    </div>
+
+    <div class="grid news-grid reveal">
+      <article class="news-card">
+        <div class="news-card__media">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1v22M5 6l14 0M5 6c0 5 2 8 7 8s7-3 7-8M5 18l14 0"/></svg>
+        </div>
+        <div class="news-card__body">
+          <span class="news-card__date">Fevereiro de 2026</span>
+          <h4>Leilão define o consórcio que vai operar a Rota Mogiana</h4>
+          <p>O lote, com 520 km de rodovias entre a Região de Campinas e a divisa com Minas Gerais, foi arrematado em leilão na B3 com a maior outorga fixa entre os proponentes, dando início à fase de transição operacional.</p>
+          <a href="#" class="news-card__link">Saiba mais →</a>
+        </div>
+      </article>
+      <article class="news-card">
+        <div class="news-card__media">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="9" rx="1"/><path d="M3 11l3-7h12l3 7M7 15h2M15 15h2"/></svg>
+        </div>
+        <div class="news-card__body">
+          <span class="news-card__date">Em implantação</span>
+          <h4>Pórticos do Siga Fácil chegam à malha da Rota Mogiana</h4>
+          <p>As tradicionais praças de pedágio serão substituídas por pórticos eletrônicos, com cobrança proporcional à distância percorrida e redução das tarifas-base atuais.</p>
+          <a href="#" class="news-card__link">Saiba mais →</a>
+        </div>
+      </article>
+      <article class="news-card">
+        <div class="news-card__media">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M10 19V5M4 5h6M4 19h6M16 6l4 6-4 6M20 12h-8"/></svg>
+        </div>
+        <div class="news-card__body">
+          <span class="news-card__date">Próximas etapas</span>
+          <h4>Programa de obras prioriza corredores de maior tráfego</h4>
+          <p>Duplicações, faixas adicionais e o novo contorno viário de Águas da Prata estão entre as primeiras intervenções do cronograma de 30 anos de concessão.</p>
+          <a href="#" class="news-card__link">Saiba mais →</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FORNECEDORES / CARREIRAS ============ -->
+<section class="section section--soft" id="fornecedores">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Fornecedores &amp; carreiras</span>
+      <h2>Construa essa estrada com a gente</h2>
+      <p class="lead">Buscamos fornecedores e profissionais alinhados aos princípios de transparência, segurança e qualidade que orientam toda a operação da Rota Mogiana.</p>
+    </div>
+
+    <div class="grid suppliers reveal">
+      <div class="supplier-card">
+        <svg class="icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M12.5 3.5a4 4 0 1 1-5 5M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <h3>Cadastro de fornecedores</h3>
+        <p>Da contratação de serviços de engenharia e manutenção viária a soluções administrativas e de tecnologia, conduzimos nossos processos de compras seguindo Termos de Referência padronizados e critérios técnicos transparentes.</p>
+        <a href="#" class="btn btn--dark btn--sm">Cadastrar minha empresa</a>
+      </div>
+      <div class="supplier-card">
+        <svg class="icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+        <h3>Trabalhe conosco</h3>
+        <p>Estamos formando os times que vão operar e transformar a Rota Mogiana ao longo dos próximos 30 anos — de engenharia e operação de tráfego a atendimento ao usuário e áreas administrativas.</p>
+        <a href="#" class="btn btn--dark btn--sm">Ver vagas abertas</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <img src="assets/logo-white.png" alt="Rota Mogiana">
+        <p>Concessionária Rota Mogiana SPE S.A. — operação, manutenção e ampliação de 520 km de rodovias entre a Região de Campinas e a divisa com Minas Gerais.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          <a href="#" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4V8h4v1.5A5 5 0 0 1 16 8z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Institucional</h5>
+        <ul>
+          <li><a href="#concessao">A Concessão</a></li>
+          <li><a href="#rodovias">Rodovias</a></li>
+          <li><a href="#pedagio">Pedágio Free Flow</a></li>
+          <li><a href="#obras">Obras e investimentos</a></li>
+          <li><a href="#noticias">Notícias</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Atendimento</h5>
+        <ul>
+          <li><a href="#atendimento">SAU 24 horas</a></li>
+          <li><a href="#">Cadastro Siga Fácil</a></li>
+          <li><a href="#">Ouvidoria</a></li>
+          <li><a href="#">Imprensa</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Fornecedores</h5>
+        <ul>
+          <li><a href="#fornecedores">Cadastro de fornecedores</a></li>
+          <li><a href="#fornecedores">Trabalhe conosco</a></li>
+          <li><a href="#">Termos de Referência</a></li>
+          <li><a href="#">Transparência</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Concessionária Rota Mogiana SPE S.A. · Programa de Concessões Rodoviárias do Estado de São Paulo · Fiscalização ARTESP</span>
+      <span>Sede administrativa — Mogi Mirim, SP</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobile nav toggle
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('is-open');
+    navToggle.setAttribute('aria-expanded', isOpen);
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    navLinks.classList.remove('is-open');
+    navToggle.setAttribute('aria-expanded', 'false');
+  }));
+
+  // Reveal on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
